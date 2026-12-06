@@ -1,0 +1,8 @@
+name: pacola
+channels:
+  - defaults
+dependencies:
+  - python=3.12.13
+  - pip
+  - pip:
+      - -r requirements.txt

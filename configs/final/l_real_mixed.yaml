@@ -1,0 +1,8 @@
+name: mixed_final
+default_weight: 0.0
+setting_weights:
+  hatememes/text_r09: 0.02
+  hatememes/image_r07: 0.02
+  hatememes/both_r05: 0.02
+  hatememes/both_r07: 0.02
+  hatememes/both_r09: 0.02

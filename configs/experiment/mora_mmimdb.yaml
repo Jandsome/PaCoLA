@@ -1,0 +1,58 @@
+# @package _global_
+defaults:
+  - override /dataset: mmimdb
+  - override /model: clip_mora
+
+EXP_NOTE: SafeCPG_MMIMDb_FinalBest
+SEED: 44
+
+model:
+  USE_COUNTERFACTUAL_PROTOTYPE_GUIDANCE: true
+  PROTOTYPE_LOSS_TYPE: class_compact
+  PROTOTYPE_LOSS_WEIGHT: 0.0001
+  PROTOTYPE_USE_CONFIDENCE: true
+  PROTOTYPE_MIN_MISSING_WEIGHT: 0.1
+  DISABLE_OLD_ENV_INVARIANCE: true
+  PROTOTYPE_WARMUP_EPOCHS: 1
+  PROTOTYPE_RAMP_EPOCHS: 2
+  USE_CAUSAL_SHARED_SPECIFIC: true
+  SEPARATION_LOSS_WEIGHT: 0.001
+  lora:
+    START_LAYER_INDEX: 10
+    SHARED_RANK: 4
+    VISION_RANK: 4
+    TEXT_RANK: 4
+    ALPHA: 0.001
+    TARGET_MODULES: [
+      "clip.vision_model.encoder.layers.{i}.self_attn.q_proj",
+      "clip.vision_model.encoder.layers.{i}.self_attn.k_proj",
+      "clip.text_model.encoder.layers.{i}.self_attn.q_proj",
+      "clip.text_model.encoder.layers.{i}.self_attn.k_proj",
+    ]
+  retrieval_completion:
+    ENABLED: true
+    MODE: train_aux
+    PROTOTYPE_MODE: label_kmeans
+    NUM_PROTOTYPES_PER_CLASS: 8
+    TOP_K: 3
+    LAMBDA_MAX: 0.1
+    LAMBDA_MAX_TEXT: 0.3
+    LAMBDA_MAX_IMAGE: 0.3
+    PROTO_CONF_THRESHOLD: 0.30000000000000004
+    PROTOTYPE_DROPOUT: 0.0
+    ADAPTIVE_SIM_THRESHOLD: true
+    ADAPTIVE_SIGMA_LOW: 0.5
+    ADAPTIVE_SIGMA_HIGH: 2.5
+    ADAPTIVE_MIN_STD: 1.0e-4
+    CF_KL_LOSS_WEIGHT: 0.05
+    CF_LABEL_LOSS_WEIGHT: 0.05
+    CF_DETACH_TEACHER: true
+    CF_REAL_MISSING_KL_WEIGHT: 0.0
+    ENABLE_VALIDATION_ROUTER: true
+    ROUTER_SELECT_BY_MISSING_TYPE: true
+    ROUTER_MIN_IMPROVEMENT: 0.0
+
+train:
+  EPOCHS: 20
+  WEIGHT_DECAY: 2e-2
+  BATCH_SIZE: 256
