@@ -4,6 +4,9 @@
 
 This repository provides the official implementation of **PaCoLA**, a parameter-efficient framework for visual recognition with missing modalities. PaCoLA introduces paired-prototype completion to recover missing-modality features, counterfactual modality calibration to preserve recognition behavior, and shared-specific branch decoupling to guide low-rank adaptation. Experiments cover MM-IMDb, Food-101, and Hateful Memes under text-missing, image-missing, and mixed-missing settings.
 
+<img width="1516" height="655" alt="image" src="https://github.com/user-attachments/assets/30fac2a6-c270-43dd-9800-343e126336e1" />
+
+
 ## Installation
 
 We recommend using [uv](https://docs.astral.sh/uv/) to set up the environment. Install it first if needed:
