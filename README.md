@@ -18,7 +18,7 @@ pip install uv
 Then clone the repository and install the dependencies:
 
 ```bash
-git clone https://github.com/<YOUR_GITHUB_USERNAME>/PaCoLA.git
+git clone https://github.com/Jandsome/PaCoLA.git
 cd PaCoLA
 
 uv python install 3.12.13
